@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+  <title>FileBuddy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="search-service.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="app-brand">
+          <span class="app-logo"><i data-lucide="archive"></i></span>
+          <div>
+            <h1>FileBuddy</h1>
+            <p>本地文档索引</p>
+          </div>
+        </div>
+        <div class="sidebar-header-actions">
+          <div class="view-switcher" role="group" aria-label="界面风格">
+            <button class="view-switch" data-view-mode="classic" type="button" title="专业视图" aria-label="专业视图">
+              <i data-lucide="layout-dashboard"></i>
+            </button>
+            <button class="view-switch" data-view-mode="bookshelf" type="button" title="书柜视图" aria-label="书柜视图">
+              <i data-lucide="library"></i>
+            </button>
+          </div>
+          <button class="icon-button theme-toggle" data-theme-toggle type="button" title="切换护眼主题" aria-label="切换护眼主题">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <nav class="category-nav" id="categoryNav" aria-label="文档分类"></nav>
+
+      <footer class="sidebar-footer">
+        <button class="primary-button" id="addCategoryBtn" type="button">
+          <i data-lucide="folder-plus"></i><span>新建分类</span>
+        </button>
+      </footer>
+    </aside>
+
+    <main class="main-pane">
+      <section class="toolbar" aria-label="文件操作">
+        <div class="search-box">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input id="searchInput" type="search" placeholder="搜索名称、路径、标签、备注" aria-label="搜索文档">
+          <kbd>Ctrl F</kbd>
+        </div>
+        <div class="toolbar-actions">
+          <button class="icon-button" id="densityToggleBtn" type="button" title="切换为详细列表" aria-label="切换为详细列表">
+            <i data-lucide="table-2"></i>
+          </button>
+          <button class="icon-button" id="detailsToggleBtn" type="button" title="显示文件详情" aria-label="显示文件详情">
+            <i data-lucide="panel-right-open"></i>
+          </button>
+          <label class="select-label" for="statusFilter">状态</label>
+          <select id="statusFilter" aria-label="按状态筛选">
+            <option value="all">全部</option>
+            <option value="normal">正常</option>
+            <option value="missing">缺失</option>
+          </select>
+          <label class="select-label" for="sortSelect">排序</label>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="modifiedDesc">修改时间降序</option>
+            <option value="modifiedAsc">修改时间升序</option>
+            <option value="nameAsc">名称升序</option>
+            <option value="nameDesc">名称降序</option>
+            <option value="sizeDesc">大小降序</option>
+            <option value="sizeAsc">大小升序</option>
+          </select>
+          <button class="secondary-button" id="checkBtn" type="button" title="检查当前分类文件状态">
+            <i data-lucide="refresh-cw"></i><span>检查</span>
+          </button>
+          <button class="secondary-button" id="suggestionBtn" type="button" title="生成版本组建议">
+            <i data-lucide="git-branch"></i><span>版本建议</span>
+          </button>
+          <button class="icon-button" id="maintenanceBtn" type="button" title="备份与导出" aria-label="备份与导出">
+            <i data-lucide="database"></i>
+          </button>
+          <button class="secondary-button" id="importFolderBtn" type="button">
+            <i data-lucide="folder-search"></i><span>导入文件夹</span>
+          </button>
+          <button class="primary-button" id="addDocBtn" type="button">
+            <i data-lucide="file-plus"></i><span>添加文件</span>
+          </button>
+        </div>
+      </section>
+      <section class="file-list" id="fileList" aria-label="文档列表"></section>
+    </main>
+
+    <aside class="details-pane" id="detailsPane" aria-label="文档详情"></aside>
+  </div>
+
+  <div class="bookshelf-shell">
+    <header class="bookshelf-topbar">
+      <div class="bookshelf-brand">
+        <span class="bookshelf-logo"><i data-lucide="library"></i></span>
+        <div>
+          <h1>FileBuddy</h1>
+          <p>书柜视图</p>
+        </div>
+      </div>
+      <div class="bookshelf-search">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="bookshelfSearchInput" type="search" placeholder="搜索分类、文件、标签" aria-label="搜索文档">
+      </div>
+      <label class="bookshelf-filter" for="bookshelfStatusFilter">
+        <span>状态</span>
+        <select id="bookshelfStatusFilter" aria-label="按状态筛选">
+          <option value="all">全部</option>
+          <option value="normal">正常</option>
+          <option value="missing">缺失</option>
+        </select>
+      </label>
+      <div class="bookshelf-actions">
+        <button class="icon-button" id="bookshelfNotesBtn" type="button" title="灵感便签" aria-label="灵感便签">
+          <i data-lucide="sticky-note"></i>
+        </button>
+        <button class="icon-button" id="bookshelfRemindersBtn" type="button" title="待办提醒" aria-label="待办提醒">
+          <i data-lucide="bell"></i>
+        </button>
+        <button class="icon-button" id="bookshelfAddCategoryBtn" type="button" title="新建分类" aria-label="新建分类">
+          <i data-lucide="folder-plus"></i>
+        </button>
+        <button class="icon-button" id="bookshelfMaintenanceBtn" type="button" title="备份与导出" aria-label="备份与导出">
+          <i data-lucide="database"></i>
+        </button>
+        <div class="view-switcher" role="group" aria-label="界面风格">
+          <button class="view-switch" data-view-mode="classic" type="button" title="专业视图" aria-label="专业视图">
+            <i data-lucide="layout-dashboard"></i>
+          </button>
+          <button class="view-switch" data-view-mode="bookshelf" type="button" title="书柜视图" aria-label="书柜视图">
+            <i data-lucide="library"></i>
+          </button>
+        </div>
+        <button class="icon-button theme-toggle" data-theme-toggle type="button" title="切换护眼主题" aria-label="切换护眼主题">
+          <i data-lucide="moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="bookshelf-main">
+      <section class="bookshelf-home" id="bookshelfHome" aria-label="分类书柜"></section>
+      <section class="bookshelf-detail" id="bookshelfDetail" aria-label="分类详情">
+        <header class="bookshelf-detail-header" id="bookshelfDetailHeader"></header>
+        <div class="bookshelf-detail-body">
+          <section class="bookshelf-file-list" id="bookshelfFileList" aria-label="版本组"></section>
+          <aside class="bookshelf-details-pane" id="bookshelfDetailsPane" aria-label="文档详情"></aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="assistant-companion" id="assistantCompanion" data-state="idle" aria-live="polite">
+    <div class="assistant-bubble" id="assistantBubble"></div>
+    <button class="assistant-robot" id="assistantRobot" type="button" title="小豆：拖动移动，点击待办提醒" aria-label="小豆：拖动移动，点击待办提醒">
+      <span class="robot-body" aria-hidden="true">
+        <span class="robot-antenna"></span>
+        <span class="robot-head">
+          <span class="robot-eye left"></span>
+          <span class="robot-eye right"></span>
+          <span class="robot-mouth"></span>
+        </span>
+        <span class="robot-neck"></span>
+        <span class="robot-torso">
+          <span class="robot-core"></span>
+          <span class="robot-arm left"></span>
+          <span class="robot-arm right"></span>
+        </span>
+        <span class="robot-shadow"></span>
+      </span>
+    </button>
+  </aside>
+
+  <div class="modal-layer hidden" id="modalLayer" role="dialog" aria-modal="true"></div>
+  <div class="toast-layer" id="toastLayer" aria-live="polite"></div>
+  <div class="context-menu hidden" id="contextMenu" role="menu"></div>
+</body>
+</html>
