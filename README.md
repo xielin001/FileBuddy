@@ -74,8 +74,8 @@ FileBuddy 是一个 Windows 本地文档索引和版本组管理器。它把散�
 克隆仓库后执行：
 
 ```powershell
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/xielin001/FileBuddy.git
+cd FileBuddy
 npm install
 npm start
 ```

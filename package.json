@@ -6,6 +6,14 @@
   "main": "src/main/main.js",
   "type": "commonjs",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xielin001/FileBuddy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xielin001/FileBuddy/issues"
+  },
+  "homepage": "https://github.com/xielin001/FileBuddy#readme",
   "private": false,
   "scripts": {
     "start": "electron .",
